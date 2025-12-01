@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civone-poc"
+version = "0.1.0"
+description = "Proof-of-concept Civilization I desktop remake menu built with PySide6"
+readme = "README.md"
+authors = [
+    { name = "CivOne Team" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.7,<7.0",
+    "msgpack>=1.0",
+    "perlin-noise>=1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.5.5",
+    "hypothesis>=6.108",
+]
+
+[project.scripts]
+civone-menu = "civone_poc.main_menu:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

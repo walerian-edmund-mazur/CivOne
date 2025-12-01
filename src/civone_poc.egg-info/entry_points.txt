@@ -1,0 +1,2 @@
+[console_scripts]
+civone-menu = civone_poc.main_menu:main
